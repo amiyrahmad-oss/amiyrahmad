@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amiyr Ahmad · Engineering</title>
+<meta name="description" content="Engineering projects by Amiyr Ahmad: robotic aircraft inspection research, Boeing manufacturing engineering, and rescue drone design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --surface: #ffffff;
+    --ink: #0f1e3d;
+    --muted: #536079;
+    --line: #e1e7f0;
+    --gold: #f6b92b;
+    --gold-ink: #0f1e3d;
+    --blue: #1d4f9c;
+    --blue-deep: #12336a;
+    --accent: var(--gold);
+    --accent-2: var(--blue);
+    --accent-soft: #fff6df;
+    --accent-2-soft: #e9f0fb;
+    --grid: rgba(29, 79, 156, 0.07);
+    --shadow: 0 2px 6px rgba(15,30,61,.05), 0 18px 40px -12px rgba(29,79,156,.22);
+    --radius: 22px;
+  }
+  :root[data-theme="dark"] {
+    --bg: #111a2e; --surface: #1a2540; --ink: #eef2f9; --muted: #a9b4c8;
+    --line: #2b3a5c; --blue: #6f9ee8; --blue-deep: #0d1a36; --accent-soft: #2e2817; --accent-2-soft: #1f2d4d;
+    --grid: rgba(255,255,255,0.05); --shadow: 0 2px 6px rgba(0,0,0,.25), 0 18px 40px -12px rgba(0,0,0,.5);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Inter, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 720px) { .wrap { padding: 0 32px; } }
+
+  /* Nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 30;
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo-mark {
+    width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: var(--gold);
+    display: grid; place-items: center; font-size: 12px; font-weight: 700;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 55%, transparent);
+  }
+  .nav-links { display: flex; gap: 6px; align-items: center; font-size: 14px; }
+  .nav-links a { text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: 999px; transition: background .2s, color .2s; }
+  .nav-links a:hover { color: var(--blue); background: var(--accent-2-soft); }
+  .theme-btn {
+    border: none; background: var(--accent-2-soft); color: var(--blue);
+    border-radius: 50%; width: 36px; height: 36px; cursor: pointer; font-size: 15px; margin-left: 6px;
+  }
+  @media (max-width: 560px) { .nav-links a.hide-sm { display: none; } }
+
+  /* Hero: full-bleed blue like the TN portfolio, but alive */
+  .hero {
+    position: relative; overflow: hidden; color: #fff;
+    padding: 80px 0 150px;
+    background: linear-gradient(160deg, var(--blue) 0%, var(--blue-deep) 100%);
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: -40px;
+    background-image:
+      linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse at 30% 40%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 30% 40%, #000 30%, transparent 75%);
+    animation: gridDrift 18s linear infinite;
+  }
+  @keyframes gridDrift { to { transform: translate(32px, 32px); } }
+  .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; pointer-events: none; }
+  .blob.b1 { width: 380px; height: 380px; background: var(--gold); top: -120px; right: 8%; animation: float1 14s ease-in-out infinite; }
+  .blob.b2 { width: 300px; height: 300px; background: #4f8ef7; bottom: 40px; left: -80px; animation: float2 17s ease-in-out infinite; }
+  .blob.b3 { width: 180px; height: 180px; background: #ffd77a; top: 45%; left: 45%; opacity: .25; animation: float1 20s ease-in-out infinite reverse; }
+  @keyframes float1 { 50% { transform: translate(-50px, 40px) scale(1.12); } }
+  @keyframes float2 { 50% { transform: translate(60px, -30px) scale(.9); } }
+  .hero .wrap { position: relative; z-index: 2; }
+  .wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 110px; z-index: 1; display: block; }
+  .wave path { fill: var(--bg); }
+
+  .hero-grid { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 860px) { .hero-grid { grid-template-columns: 1fr 300px; } }
+  .headshot {
+    width: 250px; aspect-ratio: 1; border-radius: 50%; justify-self: center; position: relative;
+    padding: 7px; isolation: isolate;
+  }
+  .headshot::before {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: -1;
+    background: conic-gradient(var(--gold), #fff, #4f8ef7, var(--gold));
+    animation: spin 8s linear infinite;
+  }
+  .headshot::after {
+    content: ""; position: absolute; inset: -18px; border-radius: 50%;
+    border: 2px dashed rgba(255,255,255,.35); animation: spin 30s linear infinite reverse;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .headshot img, .headshot .initials {
+    width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
+    border: 5px solid var(--blue-deep); background: var(--blue);
+  }
+  .headshot .initials { display: grid; place-items: center; font-size: 68px; font-weight: 700; color: var(--gold); }
+
+  .eyebrow { color: var(--blue); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .hero .eyebrow {
+    color: var(--gold); display: inline-block; padding: 6px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(246,185,43,.4);
+  }
+  .hero h1 { font-size: clamp(34px, 6vw, 60px); line-height: 1.05; letter-spacing: -0.025em; margin: 18px 0 18px; max-width: 16ch; }
+  .hero h1 .hl { color: var(--gold); }
+  .hero p { color: rgba(255,255,255,.82); font-size: 18px; max-width: 56ch; }
+  .hero-ctas { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 15px;
+    text-decoration: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(0,0,0,.35); }
+  .btn.primary { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+  .hero .btn:not(.primary) { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+  .stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
+  .stat {
+    padding: 12px 20px; border-radius: 999px; display: flex; align-items: baseline; gap: 10px;
+    background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .stat b { font-size: 22px; color: var(--gold); }
+  .stat span { font-size: 13px; color: rgba(255,255,255,.8); }
+
+  /* Moving skills ticker */
+  .marquee { overflow: hidden; padding: 6px 0 10px; margin-top: -10px; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .marquee-track { display: flex; gap: 12px; width: max-content; animation: marquee 40s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-track span {
+    white-space: nowrap; padding: 8px 16px; border-radius: 999px; font-size: 13px;
+    background: var(--surface); color: var(--blue); box-shadow: var(--shadow);
+  }
+  .marquee-track span:nth-child(3n) { background: var(--gold); color: var(--gold-ink); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* Sections */
+  section { padding: 80px 0; }
+  .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+  h2 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -0.02em; position: relative; display: inline-block; }
+  h2::after {
+    content: ""; display: block; height: 6px; width: 56px; margin-top: 8px; border-radius: 999px;
+    background: linear-gradient(90deg, var(--gold), var(--blue));
+  }
+  .sub { color: var(--muted); margin-top: 6px; }
+
+  /* Filters */
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; padding: 5px; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); }
+  .chip {
+    border: none; background: transparent; color: var(--muted);
+    padding: 7px 16px; border-radius: 999px; font-size: 13px; cursor: pointer; font-family: inherit; transition: background .2s, color .2s;
+  }
+  .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
+
+  /* Project grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; }
+  @media (max-width: 360px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); border: none; border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow); cursor: pointer; text-align: left; font: inherit; color: inherit;
+    display: flex; flex-direction: column;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+  }
+  .card:hover, .card:focus-visible { transform: translateY(-8px) rotate(-.4deg); box-shadow: 0 30px 60px -20px rgba(29,79,156,.45); outline: none; }
+  .thumb {
+    aspect-ratio: 16 / 10; display: grid; place-items: center; position: relative; overflow: hidden;
+    background: radial-gradient(circle at 30% 30%, var(--accent-soft), var(--accent-2-soft));
+    margin: 10px 10px 0; border-radius: calc(var(--radius) - 8px);
+  }
+  .thumb img { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .card:hover .thumb img { transform: scale(1.07); }
+  .thumb svg { width: 46%; height: auto; color: var(--blue); }
+  .thumb .status {
+    position: absolute; top: 12px; left: 12px; font-size: 11px; padding: 4px 10px; border-radius: 999px; z-index: 1;
+    background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .card-body { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card-body h3 { font-size: 20px; }
+  .card-body p { color: var(--muted); font-size: 14.5px; }
+  .card-more { color: var(--blue); font-size: 14px; font-weight: 600; margin-top: 4px; }
+  .card-more::after { content: " →"; display: inline-block; transition: transform .25s; }
+  .card:hover .card-more::after { transform: translateX(5px); }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
+  .tag { font-size: 11.5px; padding: 4px 10px; border-radius: 999px; background: var(--accent-2-soft); color: var(--blue); }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .skill-box { background: var(--surface); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .skill-box::before {
+    content: ""; position: absolute; width: 120px; height: 120px; border-radius: 50%; top: -60px; right: -40px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--gold) 45%, transparent), transparent 70%);
+  }
+  .skill-box h3 { font-size: 16px; margin-bottom: 12px; position: relative; }
+  .skill-box ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; position: relative; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1fr; gap: 36px; }
+  @media (min-width: 820px) { .about { grid-template-columns: 1.2fr 1fr; } }
+  .about p { color: var(--muted); margin-bottom: 14px; }
+  .timeline { border-left: 3px solid transparent; border-image: linear-gradient(var(--gold), var(--blue)) 1; padding-left: 22px; display: grid; gap: 22px; }
+  .timeline div { position: relative; }
+  .timeline div::before {
+    content: ""; position: absolute; left: -32px; top: 5px; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px color-mix(in srgb, var(--gold) 40%, transparent);
+  }
+  .timeline small { color: var(--blue); }
+  .timeline b { display: block; }
+  .timeline span { color: var(--muted); font-size: 14px; }
+
+  /* Contact */
+  .contact {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--blue), var(--blue-deep)); color: #fff; border-radius: 36px; padding: 48px 36px;
+    display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+  }
+  .contact::before {
+    content: ""; position: absolute; width: 320px; height: 320px; border-radius: 50%; right: -80px; top: -120px;
+    background: var(--gold); filter: blur(70px); opacity: .45; animation: float1 12s ease-in-out infinite;
+  }
+  .contact > * { position: relative; }
+  .contact h2::after { background: var(--gold); }
+  .contact p { opacity: .85; }
+  .contact .btn { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 13px; text-align: center; }
+
+  /* Modal */
+  dialog {
+    border: none; border-radius: 26px; padding: 0; width: min(780px, calc(100% - 32px));
+    max-height: calc(100% - 48px); background: var(--surface); color: var(--ink); margin: auto;
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,.45);
+  }
+  dialog[open] { animation: pop .35s cubic-bezier(.2,.8,.2,1); }
+  @keyframes pop { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+  dialog::backdrop { background: rgba(10,22,48,.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .modal-head { padding: 28px 28px 0; display: flex; justify-content: space-between; gap: 12px; }
+  .modal-head h3 { font-size: 26px; line-height: 1.2; }
+  .close { border: none; background: var(--accent-2-soft); color: var(--blue); width: 38px; height: 38px; border-radius: 50%; font-size: 22px; cursor: pointer; line-height: 1; flex-shrink: 0; }
+  .modal-body { padding: 16px 28px 32px; }
+  .modal-body h4 { margin: 22px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--blue); }
+  .modal-body p, .modal-body li { color: var(--muted); }
+  .modal-body ul { padding-left: 18px; }
+  .specs { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 4px; }
+  .specs td { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .specs td:last-child { text-align: right; color: var(--ink); }
+
+  /* Scroll reveal */
+  .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .reveal { opacity: 1; transform: none; }
+  }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .gallery img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; display: block; transition: transform .3s, box-shadow .3s; }
+  .gallery:has(a:only-child) { grid-template-columns: 1fr; }
+  .gallery a:only-child img { aspect-ratio: auto; }
+  .gallery a { cursor: zoom-in; display: block; }
+  .gallery a:hover img { transform: scale(1.03); box-shadow: 0 0 0 3px var(--gold); }
+  #lightbox { width: min(1100px, calc(100% - 32px)); max-height: calc(100% - 32px); background: #0b1630; color: #fff; }
+  #lightbox::backdrop { background: rgba(6,10,20,.85); }
+  .lb-stage { position: relative; display: grid; place-items: center; padding: 48px 56px 20px; }
+  .lb-stage img { max-width: 100%; max-height: calc(100vh - 170px); border-radius: 8px; display: block; }
+  .lb-btn {
+    position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; font-size: 22px; cursor: pointer;
+  }
+  .lb-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+  .lb-prev { left: 10px; } .lb-next { right: 10px; }
+
+  /* Project page (full-screen) */
+  #modal { width: 100%; max-width: 100%; height: 100%; max-height: 100%; border-radius: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); box-shadow: none; }
+  #modal[open] { animation: pageIn .5s cubic-bezier(.2,.8,.2,1); }
+  @keyframes pageIn { from { opacity: 0; transform: translateY(48px); } }
+  html:has(#modal[open]) { overflow: hidden; }
+  .pp-bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px clamp(16px, 4vw, 40px); background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .pp-back { border: none; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; padding: 8px 4px; display: flex; align-items: center; gap: 8px; }
+  .pp-back span { transition: transform .25s; display: inline-block; }
+  .pp-back:hover { color: var(--blue); } .pp-back:hover span { transform: translateX(-4px); }
+  .pp-bar-title { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pp-hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(140deg, #0e2a5c, #1d4f9c 60%, #2a66c4); padding: clamp(40px, 7vw, 84px) 0 clamp(150px, 17vw, 210px); }
+  .pp-hero .wrap { position: relative; z-index: 2; }
+  .pp-hero .eyebrow { color: var(--gold); }
+  .pp-hero h2 { display: block; font-size: clamp(36px, 6.4vw, 68px); line-height: 1.03; margin: 12px 0 20px; max-width: 15ch; }
+  .pp-hero h2::after { background: var(--gold); width: 72px; margin-top: 18px; }
+  .pp-hero p { font-size: clamp(16px, 1.7vw, 20px); max-width: 60ch; opacity: .9; }
+  .pp-hero .tags { margin-top: 22px; }
+  .pp-hero .tag { background: rgba(255,255,255,.12); color: #fff; }
+  .pp-fig { margin: 0; }
+  .pp-fig a { position: relative; display: block; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); cursor: zoom-in; background: #0e2a5c; isolation: isolate; }
+  .pp-fig a::before { content: ""; position: absolute; inset: -30px; background: var(--bgimg) center / cover; filter: blur(28px) brightness(.8); z-index: -1; }
+  .pp-fig img { width: 100%; height: auto; max-height: 76vh; object-fit: contain; display: block; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+  .pp-fig a:hover img { transform: scale(1.025); }
+  .pp-fig figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; padding-left: 4px; }
+  .pp-feature { margin-top: clamp(-170px, -13vw, -100px); position: relative; z-index: 3; }
+  .pp-feature img { max-height: 82vh; }
+  .pp-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 36px; }
+  .pp-specs div { background: var(--surface); border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow); border-top: 3px solid var(--gold); }
+  .pp-specs small { display: block; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+  .pp-specs b { font-size: 16px; }
+  .pp-row { display: grid; gap: clamp(24px, 5vw, 64px); align-items: center; margin: clamp(64px, 10vw, 120px) 0; }
+  @media (min-width: 860px) {
+    .pp-row { grid-template-columns: 1fr 1.15fr; }
+    .pp-row.flip .pp-text { order: 2; }
+    .pp-row.solo { grid-template-columns: minmax(0, 780px); }
+  }
+  .pp-num { color: var(--blue); font-weight: 700; font-size: 14px; letter-spacing: .1em; }
+  .pp-text h3 { font-size: clamp(28px, 3.6vw, 42px); letter-spacing: -.02em; line-height: 1.1; margin: 6px 0 16px; }
+  .pp-text > p { color: var(--muted); font-size: 17.5px; line-height: 1.7; }
+  .pp-steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 12px; }
+  .pp-steps li { counter-increment: s; position: relative; padding: 14px 18px 14px 56px; background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); color: var(--muted); line-height: 1.55; }
+  .pp-steps li::before { content: counter(s); position: absolute; left: 16px; top: 13px; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  .pp-text .btn { margin-top: 22px; }
+  .pp-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; margin-bottom: 40px; align-items: start; }
+  .pp-next { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 40px 0 72px; padding: clamp(22px, 4vw, 36px); border: none; border-radius: 26px; background: linear-gradient(135deg, #0e2a5c, #1d4f9c); color: #fff; cursor: pointer; text-align: left; font: inherit; position: relative; overflow: hidden; }
+  .pp-next small { color: var(--gold); text-transform: uppercase; letter-spacing: .1em; font-size: 12px; }
+  .pp-next b { display: block; font-size: clamp(22px, 3.4vw, 34px); margin-top: 4px; }
+  .pp-next .arr { font-size: 36px; transition: transform .3s; }
+  .pp-next:hover .arr { transform: translateX(10px); }
+  .js .rv { opacity: 0; transform: translateY(36px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .js .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; } }
+  .lb-count { padding: 0 24px 16px; }
+  .lb-close { position: absolute; top: 10px; right: 14px; border: none; background: none; color: #fff; font-size: 30px; cursor: pointer; }
+  .lb-count { text-align: center; padding-bottom: 16px; font-size: 13px; opacity: .7; }
+  /* Interests */
+  .interests { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .interest { background: var(--surface); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); transition: transform .3s; }
+  .interest:hover { transform: translateY(-5px); }
+  .interest.feature { grid-column: 1 / -1; color: #fff; background: radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--gold) 55%, transparent), transparent 40%), linear-gradient(135deg, var(--blue), var(--blue-deep)); border-radius: 32px; }
+  .interest.feature p { color: rgba(255,255,255,.85) !important; }
+  .interest.feature .num { color: var(--gold) !important; }
+  .interest .num { color: var(--blue); font-size: 12px; }
+  .interest h3 { font-size: 18px; margin: 6px 0 8px; }
+  .interest p { color: var(--muted); font-size: 15px; }
+  .interest.feature h3 { font-size: 22px; }
+  .interest.feature p { font-size: 16px; max-width: 72ch; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo"><span class="logo-mark mono">AA</span>Amiyr Ahmad</a>
+    <nav class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#skills" class="hide-sm">Skills</a>
+      <a href="#interests" class="hide-sm">Interests</a>
+      <a href="#about" class="hide-sm">About</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <div class="wrap hero-grid">
+      <div>
+      <div class="eyebrow mono">Applied Engineering Technology · NC A&amp;T</div>
+      <h1>Robotics and inspection systems for <span class="hl">safer aircraft.</span></h1>
+      <p>I'm an engineering student at North Carolina A&amp;T working on robotic aircraft inspection research with Boeing and the TRACS program, plus hands-on manufacturing engineering at Boeing South Carolina.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn primary">View projects</a>
+        <a href="#contact" class="btn">Get in touch</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b class="mono" id="statProjects">5</b><span>Projects</span></div>
+        <div class="stat"><b class="mono">3</b><span>Research posters</span></div>
+        <div class="stat"><b class="mono">4–6 h</b><span>Hours of rework saved per aircraft at Boeing</span></div>
+      </div>
+      </div>
+      <div class="headshot">
+        <img src="images/headshot.jpg" alt="Amiyr Ahmad" onerror="this.outerHTML='<div class=&quot;initials mono&quot;>AA</div>'">
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0,64 C240,120 480,8 720,40 C960,72 1200,118 1440,52 L1440,110 L0,110 Z"/></svg>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Projects</h2>
+          <p class="sub">Click any project for details, photos and results.</p>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="skills" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head"><h2>Tools &amp; skills</h2></div>
+      <div class="skills">
+        <div class="skill-box"><h3>Robotics &amp; navigation</h3><ul>
+          <li class="tag">ROS</li><li class="tag">RViz</li><li class="tag">LiDAR mapping</li><li class="tag">Path planning</li><li class="tag">SLAM / VSLAM</li><li class="tag">Hexapod robots</li></ul></div>
+        <div class="skill-box"><h3>3D scanning &amp; vision</h3><ul>
+          <li class="tag">Orbbec depth cameras</li><li class="tag">CloudCompare</li><li class="tag">MeshLab</li><li class="tag">Blender</li><li class="tag">Unity</li><li class="tag">OpenCV</li></ul></div>
+        <div class="skill-box"><h3>Hardware &amp; prototyping</h3><ul>
+          <li class="tag">Raspberry Pi</li><li class="tag">Pixy Cam</li><li class="tag">FPV drones</li><li class="tag">3D printing</li><li class="tag">Laser cutting</li><li class="tag">Sketching &amp; CAD</li></ul></div>
+        <div class="skill-box"><h3>Manufacturing engineering</h3><ul>
+          <li class="tag">Gap inspection</li><li class="tag">Data validation</li><li class="tag">Excel</li><li class="tag">Rework reduction</li><li class="tag">Aircraft assembly</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="interests" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>What I'm interested in</h2>
+          <p class="sub">Where I want to take my engineering career.</p>
+        </div>
+      </div>
+      <div class="interests">
+        <div class="interest feature">
+          <span class="num mono">01 · Main focus</span>
+          <h3>Flight testing</h3>
+          <p>I want to work where engineering meets the real aircraft: planning test points, instrumenting the airplane, watching the data come in live, and finding out whether the design does what the analysis said it would. Working on the production floor at Boeing showed me how much goes into building an aircraft, and flight test is where all of that gets proven.</p>
+        </div>
+        <div class="interest">
+          <span class="num mono">02</span>
+          <h3>Test instrumentation &amp; data</h3>
+          <p>Sensors, data acquisition and making sense of what they record. My research with depth cameras and LiDAR is about getting accurate data off an aircraft, and I want to apply that to test instrumentation.</p>
+        </div>
+        <div class="interest">
+          <span class="num mono">03</span>
+          <h3>Aircraft inspection &amp; safety</h3>
+          <p>Non-destructive evaluation and better ways to find damage before it becomes a problem, so inspections are faster, more consistent and safer for the people doing them.</p>
+        </div>
+        <div class="interest">
+          <span class="num mono">04</span>
+          <h3>Manufacturing engineering</h3>
+          <p>Keeping production flowing. At Boeing South Carolina I tracked gap issues, validated data and helped cut hours of rework per aircraft, and I want to keep finding better ways to build aircraft.</p>
+        </div>
+        <div class="interest">
+          <span class="num mono">05</span>
+          <h3>Avionics</h3>
+          <p>The electronics that let an aircraft fly, navigate and talk: flight controllers, sensors and communication systems. Building and tuning flight controllers for my drones and RC planes since I was 11 got me hooked on this side of aviation.</p>
+        </div>
+        <div class="interest">
+          <span class="num mono">06</span>
+          <h3>Drones &amp; autonomy</h3>
+          <p>UAVs and autonomous robots, from my rescue drone capstone to LiDAR navigation. I'm interested in how unmanned systems are tested and certified to fly safely.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="padding-top:0">
+    <div class="wrap about">
+      <div>
+        <h2 style="margin-bottom:16px">About me</h2>
+        <p>I study Applied Engineering Technology at North Carolina A&amp;T State University (graduating December 2027). In the ROV/UAV Lab with Dr. Sun Yi, I build robotic systems that use 3D depth cameras and LiDAR to make aircraft inspection faster and safer.</p>
+        <p>I've been building and flying FPV drones and RC planes since I was 11. That hobby is why I'm in engineering, and why I want to work in flight testing.</p>
+        <p>At Boeing South Carolina I learned that a manufacturing engineer's job is to keep production flowing. That doesn't always need a new way of doing something, just a new perspective.</p>
+      </div>
+      <div class="timeline">
+        <div><small class="mono">Oct 2024 – now</small><b>Engineering Research Assistant</b><span>NC A&amp;T ROV / UAV Lab · Boeing &amp; TRACS fuel tank inspection</span></div>
+        <div><small class="mono">May – Aug 2026</small><b>Boeing Engineering Intern</b><span>Boeing South Carolina · 787 Aft Body A&amp;I 47/48 Join, Manufacturing Engineering</span></div>
+        <div><small class="mono">May – Jul 2025</small><b>TRACS Research Intern</b><span>Savannah River National Laboratory · Quantum AI for robot pathfinding</span></div>
+        <div><small class="mono">Expected Dec 2027</small><b>B.S. Applied Engineering Technology</b><span>North Carolina A&amp;T State University</span></div>
+        <div><small class="mono">2022 – 2023</small><b>Senior Capstone</b><span>NuVu · Mini Rescue Drone</span></div>
+        <div><small class="mono">Since age 11</small><b>Building &amp; flying FPV drones and RC planes</b><span>Self-taught · racing, building, tuning</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Let's build something.</h2>
+          <p>Open to internships, research and collaboration.</p>
+        </div>
+        <a class="btn" href="mailto:aahmad@ncat.edu">aahmad@ncat.edu</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Amiyr Ahmad · <a href="https://www.linkedin.com/in/amiyr-ahmad-811881209/" target="_blank">LinkedIn</a> · <a href="https://www.youtube.com/@tnwfpv4695/videos" target="_blank">YouTube</a></div>
+</footer>
+
+<dialog id="lightbox" aria-label="Photo viewer">
+  <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+  <div class="lb-stage">
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+    <img id="lbImg" alt="">
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next photo">›</button>
+  </div>
+  <div class="lb-count mono" id="lbCount"></div>
+</dialog>
+
+<dialog id="modal" aria-labelledby="mTitle">
+  <div class="pp-bar">
+    <button class="pp-back" id="mBack"><span>←</span> All projects</button>
+    <div class="pp-bar-title mono" id="mBarTitle"></div>
+    <button class="close" id="mClose" aria-label="Close">×</button>
+  </div>
+  <div id="mBody"></div>
+</dialog>
+
+<script>
+  // ---- Edit your projects here ----
+  // image: card photo. gallery: extra photos in the popup. link: a file to open (e.g. a poster).
+  const ICONS = {
+    drone: '<svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="40" y="34" width="20" height="12" rx="3"/><path d="M40 36 L22 22 M60 36 L78 22 M40 44 L22 58 M60 44 L78 58"/><ellipse cx="22" cy="22" rx="12" ry="3"/><ellipse cx="78" cy="22" rx="12" ry="3"/><ellipse cx="22" cy="58" rx="12" ry="3"/><ellipse cx="78" cy="58" rx="12" ry="3"/></svg>',
+    plane: '<svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 44 L90 36 M50 40 L36 16 M50 40 L40 64 M84 37 L90 26"/><path d="M14 44 q-4 -4 0 -8 l70 -6 q8 2 0 8 z"/></svg>'
+  };
+
+  const projects = [
+    {
+      title: "Aircraft Fuel Tank Inspection Robot",
+      category: "Research", status: "In progress", year: "2026",
+      image: "images/poster-2026.jpg",
+      summary: "A hexapod robot that uses LiDAR mapping and an RGB depth camera to navigate inside aircraft fuel tanks on its own, as a first step toward automated damage inspection.",
+      tags: ["Boeing", "TRACS", "LiDAR", "ROS / RViz", "Path planning", "Orbbec camera"],
+      problem: "Fuel tank inspections are done by people crawling into tight spaces wearing gas masks and chemical suits. Results vary from inspector to inspector, and the work is hazardous. Working with Boeing and the TRACS program, the goal is a robotic, autonomous non-destructive evaluation (NDE) system.",
+      approach: [
+        "Mounted an Orbbec Dabai depth camera on the front of a hexapod research robot and a LiDAR sensor on top",
+        "Fixed sensor-integration problems (mismatched sensor data in RViz) that were breaking localization and map generation",
+        "Generated and saved 2D maps of the test environment, then used them for autonomous navigation",
+        "Tested path planning in narrow channels, single and multi-point goals, and real-time obstacle avoidance"
+      ],
+      specs: [["Platform", "Hexapod research robot"], ["Sensors", "LiDAR + Orbbec RGB-D camera"], ["Software", "ROS, RViz"], ["Partner", "Boeing / TRACS"], ["Advisor", "Dr. Sun Yi"]],
+      results: "The robot builds stable maps and navigates autonomously with path planning and obstacle avoidance, which shows LiDAR-driven navigation can be the foundation for autonomous inspection. Next: integrate VSLAM, fix small distance-estimation errors, add automatic home-point localization, and add NDE sensors for damage detection.",
+      link: "2026 Aircraft Inspection Research Poster.pdf", linkLabel: "View research poster (PDF)"
+    },
+    {
+      title: "Aircraft Inspection with 3D Depth Cameras",
+      category: "Research", status: "Completed", year: "2025",
+      image: "images/poster-2025.jpg",
+      summary: "A digital inspection workflow that turns depth-camera scans of an aircraft's exterior into annotated 3D models, aiming to cut downtime and improve accuracy.",
+      tags: ["Point clouds", "CloudCompare", "Blender", "OpenCV", "DOE funded"],
+      problem: "Aircraft surface inspections after landing are slow and depend on the person doing them. This project set out to develop and validate a digital workflow using Orbbec 3D depth cameras and point cloud modeling tools.",
+      approach: [
+        "Data capture: a 3D sensor records depth and RGB data of the aircraft exterior",
+        "Point cloud export: raw data is exported from Orbbec Viewer as a point cloud",
+        "Processing & analysis: CloudCompare finds deviations from a baseline model using cloud-to-cloud distance mapping",
+        "3D modeling & visualization: final models are visualized and annotated in Blender, with defects marked for maintenance"
+      ],
+      specs: [["Hardware", "Orbbec Dabai Pro 3D depth camera"], ["Software", "Orbbec Viewer, CloudCompare, MeshLab, Blender, Unity"], ["Lab", "NC A&T ROV / UAV Lab"], ["Funding", "U.S. Department of Energy (NNSA)"]],
+      results: "Built the end-to-end capture → analysis → visualization pipeline. Next steps included merging point cloud maps in Blender, VR-based visual inspection, live pose estimation with OpenCV, and a wireless VR headset app. This work led into the fuel tank inspection robot project.",
+      link: "2025poster.pdf", linkLabel: "View research poster (PDF)"
+    },
+    {
+      title: "Quantum AI for Robot Pathfinding",
+      category: "Research", status: "Completed", year: "2025",
+      image: "images/srnl/paths.jpg",
+      gallery: ["images/srnl/paths.jpg", "images/srnl/circuits.jpg", "images/srnl/poster.jpg"],
+      summary: "TRACS research internship at Savannah River National Laboratory: using quantum computing and machine learning to help a robot find efficient paths through a grid while using less computing power and energy.",
+      tags: ["SRNL", "TRACS", "Quantum computing", "Machine learning", "Python", "Path planning"],
+      problem: "Robots spend a lot of time and computing power working out how to get from one point to another, especially in cluttered spaces. The question was whether quantum computing and machine learning could help a robot make faster, more efficient navigation decisions.",
+      approach: [
+        "Basic Quantumbot: a robot in a simple grid world that wanders toward the goal but forgets what it learned between runs",
+        "Quantum learning and replay: let the robot explore more before each move, and store those experiences to reuse in the next run",
+        "Quantum optimization: let the robot backtrack and overwrite earlier steps to try better paths",
+        "Built quantum search circuits that scale from 1 to 4 qubits (2 to 16 items) and visualized the robot's paths on larger grids"
+      ],
+      specs: [["Lab", "Savannah River National Laboratory"], ["Program", "TRACS"], ["Dates", "May – July 2025"], ["Funding", "NNSA, U.S. Department of Energy"], ["Advisor", "Dr. Sun Yi"]],
+      results: "Each version of the code found cleaner paths than the one before, going from wandering on a 5×5 grid to planning near-direct routes across a 15×15 grid with obstacles. I presented the work in a capstone presentation. Possible uses include autonomous vehicles, efficient paths for manufacturing automation, and lower-energy robots."
+    },
+    {
+      title: "Boeing South Carolina Internship",
+      category: "Industry", status: "Completed", year: "2026",
+      icon: "plane", image: "images/boeing/dreamliner.jpg",
+      gallery: [
+        { src: "images/boeing/lobby.jpg", caption: "Boeing South Carolina, summer 2026" },
+        { src: "images/boeing/dreamliner.jpg", caption: "Next to a 787 Dreamliner on the flight line" },
+        { src: "images/boeing/office.jpg", caption: "Safety glasses and vest on, ready to head out" },
+        { src: "images/boeing/interns.jpg", caption: "Intern group photo" },
+        { src: "images/boeing/tour.jpg", caption: "Group photo at the 787 Dreamliner gallery" }
+      ],
+      summary: "Manufacturing engineering intern on the 787 Aft Body A&I 47/48 Join, analyzing gap data and verifying test data to reduce rework.",
+      tags: ["Boeing", "Manufacturing engineering", "Data analysis", "Excel"],
+      problem: "Manufacturing engineers keep production flowing. My role was to help reduce gaps, nonconformances and rework during installation.",
+      approach: [
+        "Analyzed gap data and ensured a baseline during installations and data collection",
+        "Summarized and verified previous tool test data, and updated documents used to reduce gaps and nonconformances",
+        "Presented data to multidisciplinary engineering teams"
+      ],
+      specs: [["Rework saved", "4–6 hours per aircraft"], ["Status", "Advanced to phase 2 of fabrication"], ["Dates", "May – Aug 2026"]],
+      results: "Cut 4–6 hours of rework per aircraft and helped advance the work to phase 2 of fabrication. Key takeaway: a manufacturing engineer's job is to keep production flowing, and that doesn't always need a new way of doing something, just a new perspective."
+    },
+    {
+      title: "Mini Rescue Drone",
+      category: "Design", status: "Completed", year: "2022–23",
+      image: "NuVu/1.jpg",
+      gallery: ["NuVu/1.jpg", "NuVu/18.jpg", "NuVu/21.jpg", "NuVu/23.jpg"],
+      summary: "A low-cost search and rescue drone built from a hobby cinewhoop, with a Raspberry Pi Zero W for object and pose detection. Senior capstone at NuVu.",
+      tags: ["NuVu capstone", "Raspberry Pi", "Computer vision", "FPV drone", "3D printing"],
+      problem: "Search and rescue drones are expensive (about $3,000 to $15,000+) and hard to fly. Countries hit by natural disasters spend thousands on drones that only a handful of people can operate. FDNY's robot dog struggles in tight spaces, and their tethered drone can't go past 200 ft.",
+      approach: [
+        "Researched existing rescue robots (FDNY robot dog and tethered drone, The Seeker, Tando, Skydio)",
+        "Chose a hobby cinewhoop as the base because hobby drones are durable and much cheaper than specialized ones",
+        "Prototyped vision with a Pixy Cam and a Raspberry Pi 4, then wrote face-recognition software",
+        "Final design: cinewhoop + distance sensor for mapping + Pi Zero W in a 3D-printed red housing for object and pose detection"
+      ],
+      specs: [["Frame", "Cinewhoop (ducted props)"], ["Computer", "Raspberry Pi Zero W"], ["Sensors", "Camera + distance sensor"], ["Target", "Far below $3k commercial drones"]],
+      results: "Built a working prototype with a custom 3D-printed sensor pod that can detect and recognize people, showing a cheap hobby platform can carry rescue-focused vision."
+    },
+    {
+      title: "FPV Drones & RC Planes",
+      category: "Design", status: "Ongoing", year: "Since age 11",
+      image: "images/drone-racing/1.jpg", icon: "drone",
+      gallery: ["images/drone-racing/1.jpg", "images/drone-racing/2.jpg", "images/drone-racing/3.jpg", "images/drone-racing/4.jpg", "images/drone-racing/5.jpg", "images/drone-racing/6.jpg"],
+      summary: "I've been building FPV drones and RC planes since I was 11. I pick the parts, solder the electronics, set up and tune the flight controllers, and race the drones.",
+      tags: ["FPV", "RC planes", "Drone racing", "Soldering", "Flight controllers", "Tuning"],
+      problem: "A racing drone has to be light, tough and quick to respond, and an RC plane has to be balanced and trimmed to fly at all. Every part choice (motors, props, battery, frame or airframe) trades off speed, flight time and durability, and everything has to survive crashes.",
+      approach: [
+        "Picked carbon frames, motors, ESCs, props and batteries for each 5-inch drone build",
+        "Built and repaired foam flying-wing RC planes: mounted the pusher motor, ESC and servos, linked the elevons, and balanced and trimmed them to fly",
+        "Soldered and wired the electronics, then set up the flight controller and radio",
+        "Tuned the flight controller so the drone responds quickly and flies smoothly",
+        "Raced the drones, repaired crash damage and improved each build based on how it flew"
+      ],
+      specs: [["Aircraft", "5-inch FPV quadcopters, foam flying wings"], ["Built by", "Me, from parts"], ["Experience", "Since age 11"]],
+      results: "More than a decade of building, crashing, fixing and improving aircraft. This is where my interest in flight testing and avionics started, and it led straight into building the Mini Rescue Drone on a hobby cinewhoop frame.",
+      link: "https://www.youtube.com/@tnwfpv4695/videos", linkLabel: "Watch my FPV videos on YouTube"
+    },
+    {
+      title: "The SmokeBombER",
+      category: "Design", status: "Completed", year: "NuVu",
+      image: "presentation-192579/1.jpg",
+      summary: "A cheap distress-signal launcher that can be quickly assembled from a tube and a few cardboard cut-outs, for people stranded after floods and disasters.",
+      tags: ["NuVu", "Emergency response", "Laser cutting", "Product design"],
+      problem: "After floods and other disasters, stranded people often have no reliable way to signal rescuers from the air.",
+      approach: [
+        "Sketched a kit concept with a foam holder, launcher, signal charges and medical supplies",
+        "Designed a signal canister: a cap that pops off in mid-air to release a parachute, side vents for the smoke, and a fuse at the base",
+        "Built the launcher from a cardboard tube with laser-cut stock and trigger pieces"
+      ],
+      specs: [["Launcher", "Cardboard tube + laser-cut parts"], ["Canister", "Parachute cap, vented body"], ["Goal", "Quick to assemble, low cost"]],
+      results: "Produced a working launcher prototype and canister design for signaling distress to rescue teams."
+    }
+  ];
+  // ----------------------------------
+
+  const grid = document.getElementById('grid');
+  const filtersEl = document.getElementById('filters');
+  const modal = document.getElementById('modal');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const url = s => encodeURI(s);
+
+  const categories = ['All', ...new Set(projects.map(p => p.category))];
+  let active = 'All';
+
+  function renderFilters() {
+    filtersEl.innerHTML = categories.map(c =>
+      `<button class="chip" aria-pressed="${c === active}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+  }
+
+  function iconFallback(img) {
+    const wrap = document.createElement('span');
+    wrap.innerHTML = ICONS[img.dataset.icon] || ICONS.plane;
+    img.replaceWith(wrap.firstChild);
+  }
+
+  function thumb(p) {
+    if (p.image) return `<img src="${url(p.image)}" alt="${esc(p.title)}" loading="lazy" data-icon="${esc(p.icon || 'plane')}" onerror="iconFallback(this)">`;
+    return ICONS[p.icon] || ICONS.plane;
+  }
+
+  function renderGrid() {
+    const list = projects.map((p, i) => ({...p, i})).filter(p => active === 'All' || p.category === active);
+    grid.innerHTML = list.map(p => `
+      <button class="card" data-i="${p.i}">
+        <div class="thumb">${thumb(p)}<span class="status mono">${esc(p.status)} · ${esc(p.year)}</span></div>
+        <div class="card-body">
+          <span class="eyebrow mono">${esc(p.category)}</span>
+          <h3>${esc(p.title)}</h3>
+          <p>${esc(p.summary)}</p>
+          <span class="card-more">View details</span>
+          <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+        </div>
+      </button>`).join('');
+  }
+
+  const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const asPic = g => typeof g === 'string' ? { src: g, caption: '' } : g;
+  function fig(g, cls = '') {
+    return `<figure class="pp-fig rv ${cls}"><a href="${url(g.src)}" class="lb-link" data-cap="${esc(g.caption || '')}" style="--bgimg:url('${url(g.src)}')"><img src="${url(g.src)}" alt="${esc(g.caption || '')}" onerror="this.closest('figure').remove()"></a>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}</figure>`;
+  }
+  let pageIO = null;
+  function openProject(i, push = true) {
+    const p = projects[i];
+    const pics = (p.gallery || (p.image ? [p.image] : [])).map(asPic);
+    const [hero, ...rest] = pics;
+    const blocks = [
+      ['The problem', `<p>${esc(p.problem)}</p>`],
+      ['What I did', `<ol class="pp-steps">${p.approach.map(a => `<li>${esc(a)}</li>`).join('')}</ol>`],
+      ['Results', `<p>${esc(p.results)}</p>${p.link ? `<a class="btn primary" href="${url(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'Open file')}</a>` : ''}`]
+    ];
+    const rows = blocks.map(([h, body], k) => {
+      const g = rest[k];
+      return `<div class="pp-row ${g ? '' : 'solo'} ${k % 2 ? 'flip' : ''}">
+        <div class="pp-text rv"><span class="pp-num mono">0${k + 1}</span><h3>${h}</h3>${body}</div>${g ? fig(g) : ''}</div>`;
+    }).join('');
+    const extra = rest.slice(blocks.length);
+    const next = (i + 1) % projects.length;
+    document.getElementById('mBarTitle').textContent = p.title;
+    document.getElementById('mBody').innerHTML = `
+      <header class="pp-hero">
+        <div class="blob b1"></div><div class="blob b2"></div>
+        <div class="wrap">
+          <div class="eyebrow mono">${esc(p.category)} · ${esc(p.year)} · ${esc(p.status)}</div>
+          <h2 id="mTitle">${esc(p.title)}</h2>
+          <p>${esc(p.summary)}</p>
+          <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+        </div>
+      </header>
+      <div class="wrap">
+        ${hero ? fig(hero, 'pp-feature') : '<div style="height:40px"></div>'}
+        <div class="pp-specs">${p.specs.map(([k, v]) => `<div class="rv"><small class="mono">${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>
+        ${rows}
+        ${extra.length ? `<div class="pp-more">${extra.map(g => fig(g)).join('')}</div>` : ''}
+        <button class="pp-next" data-next="${next}"><span><small class="mono">Next project</small><b>${esc(projects[next].title)}</b></span><span class="arr">→</span></button>
+      </div>`;
+    if (!modal.open) modal.showModal();
+    modal.scrollTop = 0;
+    if (push) history.pushState({ p: i }, '', '#' + slug(p.title));
+    if (pageIO) pageIO.disconnect();
+    const items = modal.querySelectorAll('.rv');
+    if ('IntersectionObserver' in window) {
+      pageIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); pageIO.unobserve(e.target); } }), { root: modal, threshold: 0.12 });
+      items.forEach(el => pageIO.observe(el));
+    } else items.forEach(el => el.classList.add('in'));
+  }
+  const projectFromHash = () => projects.findIndex(p => '#' + slug(p.title) === location.hash);
+  modal.addEventListener('close', () => {
+    if (projectFromHash() < 0) return;
+    if (history.state && history.state.p != null) history.back();
+    else history.replaceState(null, '', location.pathname + location.search);
+  });
+  window.addEventListener('popstate', () => {
+    const i = projectFromHash();
+    if (i >= 0) openProject(i, false); else if (modal.open) modal.close();
+  });
+  document.getElementById('mBack').addEventListener('click', () => modal.close());
+
+  filtersEl.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    active = b.dataset.cat; renderFilters(); renderGrid(); watchReveals();
+  });
+  grid.addEventListener('click', e => {
+    const c = e.target.closest('.card'); if (c) openProject(+c.dataset.i);
+  });
+  document.getElementById('mClose').addEventListener('click', () => modal.close());
+
+  // Photo viewer
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  let lbList = [], lbIdx = 0;
+  function lbShow(i) {
+    lbIdx = (i + lbList.length) % lbList.length;
+    lbImg.src = lbList[lbIdx].src;
+    document.getElementById('lbCount').textContent = `${lbIdx + 1} / ${lbList.length}` + (lbList[lbIdx].cap ? ` · ${lbList[lbIdx].cap}` : '');
+    const multi = lbList.length > 1;
+    document.getElementById('lbPrev').hidden = !multi;
+    document.getElementById('lbNext').hidden = !multi;
+  }
+  document.getElementById('mBody').addEventListener('click', e => {
+    const nx = e.target.closest('.pp-next');
+    if (nx) { history.replaceState({ p: +nx.dataset.next }, '', '#' + slug(projects[+nx.dataset.next].title)); openProject(+nx.dataset.next, false); return; }
+    const a = e.target.closest('a.lb-link'); if (!a) return;
+    e.preventDefault();
+    const links = [...document.querySelectorAll('#mBody a.lb-link')];
+    lbList = links.map(l => ({ src: l.getAttribute('href'), cap: l.dataset.cap }));
+    lbShow(links.indexOf(a));
+    lb.showModal();
+  });
+  document.getElementById('lbPrev').addEventListener('click', () => lbShow(lbIdx - 1));
+  document.getElementById('lbNext').addEventListener('click', () => lbShow(lbIdx + 1));
+  document.getElementById('lbClose').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close(); });
+  lb.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') lbShow(lbIdx - 1);
+    if (e.key === 'ArrowRight') lbShow(lbIdx + 1);
+  });
+
+  // Theme toggle
+  const themeBtn = document.getElementById('themeBtn');
+  themeBtn.addEventListener('click', () => {
+    const root = document.documentElement;
+    const isDark = root.dataset.theme === 'dark';
+    root.dataset.theme = isDark ? 'light' : 'dark';
+    try { localStorage.setItem('theme-v2', root.dataset.theme); } catch (e) {}
+  });
+  try { const t = localStorage.getItem('theme-v2'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+
+  document.getElementById('statProjects').textContent = projects.length;
+  document.getElementById('year').textContent = new Date().getFullYear();
+  renderFilters(); renderGrid();
+  if (projectFromHash() >= 0) openProject(projectFromHash(), false);
+
+  // Skills ticker (list is doubled so the loop is seamless)
+  const ticker = ["Flight testing", "ROS / RViz", "LiDAR mapping", "SolidWorks", "CATIA", "FPV drones", "RC planes", "Avionics",
+    "Python", "Point clouds", "Lean Six Sigma", "3D printing", "Path planning", "Boeing 787", "Fusion 360", "Raspberry Pi"];
+  document.getElementById('marquee').innerHTML = [...ticker, ...ticker].map(t => `<span class="mono">${esc(t)}</span>`).join('');
+
+  // Fade things in as you scroll
+  document.documentElement.classList.add('js');
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 }) : null;
+  function watchReveals() {
+    document.querySelectorAll('.section-head, .card, .skill-box, .interest, .about > div, .timeline > div, .contact').forEach((el, i) => {
+      if (el.classList.contains('reveal')) return;
+      el.classList.add('reveal');
+      el.style.setProperty('--d', ((i % 4) * 0.08) + 's');
+      io ? io.observe(el) : el.classList.add('in');
+    });
+  }
+  watchReveals();
+</script>
+</body>
+</html>
