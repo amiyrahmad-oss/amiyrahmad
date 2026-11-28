@@ -559,7 +559,7 @@
       image: "images/poster-2025.jpg",
       summary: "A digital inspection workflow that turns depth-camera scans of an aircraft's exterior into annotated 3D models, aiming to cut downtime and improve accuracy.",
       tags: ["Point clouds", "CloudCompare", "Blender", "OpenCV", "DOE funded"],
-      problem: "Aircraft surface inspections after landing are slow and depend on the person doing them. This project set out to develop and validate a digital workflow using Orbbec 3D depth cameras and point cloud modeling tools.",
+      goal: "Build and test a digital inspection workflow that scans an aircraft's exterior with Orbbec 3D depth cameras and uses point cloud tools to flag surface damage, so post-landing inspections are faster and more consistent.",
       approach: [
         "Data capture: a 3D sensor records depth and RGB data of the aircraft exterior",
         "Point cloud export: raw data is exported from Orbbec Viewer as a point cloud",
@@ -577,7 +577,7 @@
       gallery: ["images/srnl/paths.jpg", "images/srnl/circuits.jpg", "images/srnl/poster.jpg"],
       summary: "TRACS research internship at Savannah River National Laboratory: using quantum computing and machine learning to help a robot find efficient paths through a grid while using less computing power and energy.",
       tags: ["SRNL", "TRACS", "Quantum computing", "Machine learning", "Python", "Path planning"],
-      problem: "Robots spend a lot of time and computing power working out how to get from one point to another, especially in cluttered spaces. The question was whether quantum computing and machine learning could help a robot make faster, more efficient navigation decisions.",
+      goal: "Find out whether quantum computing and machine learning can help a robot plan faster, more efficient paths through cluttered spaces while using less computing power and energy.",
       approach: [
         "Basic Quantumbot: a robot in a simple grid world that wanders toward the goal but forgets what it learned between runs",
         "Quantum learning and replay: let the robot explore more before each move, and store those experiences to reuse in the next run",
@@ -616,7 +616,7 @@
       gallery: ["NuVu/1.jpg", "NuVu/18.jpg", "NuVu/21.jpg", "NuVu/23.jpg"],
       summary: "A low-cost search and rescue drone built from a hobby cinewhoop, with a Raspberry Pi Zero W for object and pose detection. Senior capstone at NuVu.",
       tags: ["NuVu capstone", "Raspberry Pi", "Computer vision", "FPV drone", "3D printing"],
-      problem: "Search and rescue drones are expensive (about $3,000 to $15,000+) and hard to fly. Countries hit by natural disasters spend thousands on drones that only a handful of people can operate. FDNY's robot dog struggles in tight spaces, and their tethered drone can't go past 200 ft.",
+      goal: "Build a search and rescue drone that is cheap and easy to fly, using a hobby cinewhoop instead of a $3,000 to $15,000+ commercial drone, with onboard vision that can find people in tight spaces where robot dogs and tethered drones struggle.",
       approach: [
         "Researched existing rescue robots (FDNY robot dog and tethered drone, The Seeker, Tando, Skydio)",
         "Chose a hobby cinewhoop as the base because hobby drones are durable and much cheaper than specialized ones",
@@ -633,7 +633,7 @@
       gallery: ["images/drone-racing/1.jpg", "images/drone-racing/2.jpg", "images/drone-racing/3.jpg", "images/drone-racing/4.jpg", "images/drone-racing/5.jpg", "images/drone-racing/6.jpg"],
       summary: "I've been building FPV drones and RC planes since I was 11. I pick the parts, solder the electronics, set up and tune the flight controllers, and race the drones.",
       tags: ["FPV", "RC planes", "Drone racing", "Soldering", "Flight controllers", "Tuning"],
-      problem: "A racing drone has to be light, tough and quick to respond, and an RC plane has to be balanced and trimmed to fly at all. Every part choice (motors, props, battery, frame or airframe) trades off speed, flight time and durability, and everything has to survive crashes.",
+      goal: "Build drones and planes that fly well and keep getting better: racing quads that are light, tough and quick to respond, and RC planes balanced and trimmed to fly smoothly. Every part choice trades off speed, flight time and durability, and everything has to survive crashes.",
       approach: [
         "Picked carbon frames, motors, ESCs, props and batteries for each 5-inch drone build",
         "Built and repaired foam flying-wing RC planes: mounted the pusher motor, ESC and servos, linked the elevons, and balanced and trimmed them to fly",
@@ -651,7 +651,7 @@
       image: "presentation-192579/1.jpg",
       summary: "A cheap distress-signal launcher that can be quickly assembled from a tube and a few cardboard cut-outs, for people stranded after floods and disasters.",
       tags: ["NuVu", "Emergency response", "Laser cutting", "Product design"],
-      problem: "After floods and other disasters, stranded people often have no reliable way to signal rescuers from the air.",
+      goal: "Design a simple, low-cost way for people stranded after floods and other disasters to signal rescuers in the air.",
       approach: [
         "Sketched a kit concept with a foam holder, launcher, signal charges and medical supplies",
         "Designed a signal canister: a cap that pops off in mid-air to release a parachute, side vents for the smoke, and a fuse at the base",
@@ -714,7 +714,7 @@
     const pics = (p.gallery || (p.image ? [p.image] : [])).map(asPic);
     const [hero, ...rest] = pics;
     const blocks = [
-      ['The problem', `<p>${esc(p.problem)}</p>`],
+      [p.goal ? 'The goal' : 'The problem', `<p>${esc(p.goal || p.problem)}</p>`],
       ['What I did', `<ol class="pp-steps">${p.approach.map(a => `<li>${esc(a)}</li>`).join('')}</ol>`],
       ['Results', `<p>${esc(p.results)}</p>${p.link ? `<a class="btn primary" href="${url(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'Open file')}</a>` : ''}`]
     ];
