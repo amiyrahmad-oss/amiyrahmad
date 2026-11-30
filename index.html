@@ -550,7 +550,7 @@
       ],
       summary: "Manufacturing engineering intern on the 787 Aft Body A&I 47/48 Join, analyzing gap data and verifying test data to reduce rework.",
       tags: ["Boeing", "Manufacturing engineering", "Data analysis", "Excel"],
-      problem: "Manufacturing engineers keep production flowing. My role was to help reduce nonconformances and rework during installation.",
+      goal: "Manufacturing engineers keep production flowing. My role was to help reduce nonconformances and rework during installation.",
       approach: [
         "Analyzed gap data and ensured a baseline during installations and data collection",
         "Summarized and verified previous tool test data, and updated documents used to reduce gaps and nonconformances",
@@ -576,7 +576,7 @@
       ],
       summary: "A hexapod robot that uses LiDAR mapping and an RGB depth camera to navigate inside aircraft fuel tanks on its own, as a first step toward automated damage inspection.",
       tags: ["Boeing", "TRACS", "LiDAR", "ROS / RViz", "Path planning", "Orbbec camera"],
-      problem: "Fuel tank inspections are done by people crawling into tight spaces wearing gas masks and chemical suits. Results vary from inspector to inspector, and the work is hazardous. Working with Boeing and the TRACS program, the goal is a robotic, autonomous non-destructive evaluation (NDE) system.",
+      goal: "Build a robotic, autonomous non-destructive evaluation (NDE) system with Boeing and the TRACS program that makes fuel tank inspections safer and more consistent, so inspectors no longer have to crawl into tight, hazardous spaces in gas masks and chemical suits.",
       approach: [
         "Mounted an Orbbec Dabai depth camera on the front of a hexapod research robot and a LiDAR sensor on top",
         "Fixed sensor-integration problems (mismatched sensor data in RViz) that were breaking localization and map generation",
@@ -727,7 +727,7 @@
     const pics = (p.gallery || (p.image ? [p.image] : [])).map(asPic);
     const [hero, ...rest] = pics;
     const blocks = [
-      [p.goal ? 'The goal' : 'The problem', `<p>${esc(p.goal || p.problem)}</p>`],
+      ['The goal', `<p>${esc(p.goal || p.problem)}</p>`],
       ['What I did', `<ol class="pp-steps">${p.approach.map(a => `<li>${esc(a)}</li>`).join('')}</ol>`],
       ['Results', `<p>${esc(p.results)}</p>${p.link ? `<a class="btn primary" href="${url(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'Open file')}</a>` : ''}`]
     ];
