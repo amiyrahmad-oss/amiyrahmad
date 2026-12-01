@@ -312,6 +312,7 @@
   .pp-fig a::before { content: ""; position: absolute; inset: -30px; background: var(--bgimg) center / cover; filter: blur(28px) brightness(.8); z-index: -1; }
   .pp-fig img { width: 100%; height: auto; max-height: 76vh; object-fit: contain; display: block; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
   .pp-fig a:hover img { transform: scale(1.025); }
+  .pp-label { display: block; color: var(--ink, #0b1f4d); font-size: 14.5px; margin-bottom: 2px; }
   .pp-fig figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; padding-left: 4px; }
   .pp-video video { width: 100%; max-height: 76vh; display: block; border-radius: 24px; background: #0b1630; box-shadow: var(--shadow); }
   .pp-feature { margin-top: clamp(-170px, -13vw, -100px); position: relative; z-index: 3; }
@@ -542,11 +543,11 @@
       category: "Industry", status: "Completed", year: "2026",
       icon: "plane", image: "images/boeing/dreamliner.jpg",
       gallery: [
-        { src: "images/boeing/lobby.jpg", caption: "Boeing South Carolina, Summer 2026" },
-        { src: "images/boeing/dreamliner.jpg", caption: "Visiting Boeing 787 Flighttesting in Columbia, SC" },
-        { src: "images/boeing/office.jpg", caption: "12-8am Overnight Obersvation shift" },
-        { src: "images/boeing/interns.jpg", caption: "Boeing Mentor and Mentee Lunch" },
-        { src: "images/boeing/tour.jpg", caption: "Tuskegee University FASTREC Panelist" }
+        { src: "images/boeing/lobby.jpg", label: "", caption: "Boeing South Carolina, Summer 2026" },
+        { src: "images/boeing/dreamliner.jpg", label: "", caption: "Visiting Boeing 787 Flighttesting in Columbia, SC" },
+        { src: "images/boeing/office.jpg", label: "", caption: "12-8am Overnight Obersvation shift" },
+        { src: "images/boeing/interns.jpg", label: "", caption: "Boeing Mentor and Mentee Lunch" },
+        { src: "images/boeing/tour.jpg", label: "", caption: "Tuskegee University FASTREC Panelist" }
       ],
       summary: "Manufacturing engineering intern on the 787 Aft Body A&I 47/48 Join, analyzing gap data and verifying test data to reduce rework.",
       tags: ["Boeing", "Manufacturing engineering", "Data analysis", "Excel"],
@@ -563,16 +564,16 @@
       title: "Aircraft Fuel Tank Inspection Robot",
       category: "Research", status: "In progress", year: "2026",
       image: "images/poster-2026.jpg",
-      // Photos and videos: type your caption between the quotes ("") for each one.
+      // Photos and videos: type a label (short title) and a caption between the quotes ("").
       gallery: [
-        { src: "images/poster-2026.jpg", caption: "" },
-        { src: "images/research-2026/hexapod-test.jpg", caption: "" },
-        { src: "images/research-2026/depth-camera.jpg", caption: "" },
-        { src: "images/research-2026/rviz-map.jpg", caption: "" },
-        { video: "images/research-2026/navigation.mp4", src: "images/research-2026/navigation-poster.jpg", caption: "" },
-        { src: "images/research-2026/hexapod-top.jpg", caption: "" },
-        { src: "images/research-2026/rviz-path.jpg", caption: "" },
-        { video: "images/research-2026/mapping.mp4", src: "images/research-2026/mapping-poster.jpg", caption: "" }
+        { src: "images/poster-2026.jpg", label: "", caption: "" },
+        { src: "images/research-2026/hexapod-test.jpg", label: "", caption: "" },
+        { src: "images/research-2026/depth-camera.jpg", label: "", caption: "" },
+        { src: "images/research-2026/rviz-map.jpg", label: "", caption: "" },
+        { video: "images/research-2026/navigation.mp4", src: "images/research-2026/navigation-poster.jpg", label: "", caption: "" },
+        { src: "images/research-2026/hexapod-top.jpg", label: "", caption: "" },
+        { src: "images/research-2026/rviz-path.jpg", label: "", caption: "" },
+        { video: "images/research-2026/mapping.mp4", src: "images/research-2026/mapping-poster.jpg", label: "", caption: "" }
       ],
       summary: "A hexapod robot that uses LiDAR mapping and an RGB depth camera to navigate inside aircraft fuel tanks on its own, as a first step toward automated damage inspection.",
       tags: ["Boeing", "TRACS", "LiDAR", "ROS / RViz", "Path planning", "Orbbec camera"],
@@ -591,11 +592,11 @@
       title: "Aircraft Inspection with 3D Depth Cameras",
       category: "Research", status: "Completed", year: "2025",
       image: "images/poster-2025.jpg",
-      // Photos: type your caption between the quotes ("") for each one.
+      // Photos: type a label (short title) and a caption between the quotes ("").
       gallery: [
-        { src: "images/poster-2025.jpg", caption: "" },
-        { src: "images/research-2025/meshlab-point-cloud.jpg", caption: "" },
-        { src: "images/research-2025/depth-view.jpg", caption: "" }
+        { src: "images/poster-2025.jpg", label: "", caption: "" },
+        { src: "images/research-2025/meshlab-point-cloud.jpg", label: "", caption: "" },
+        { src: "images/research-2025/depth-view.jpg", label: "", caption: "" }
       ],
       summary: "A digital inspection workflow that turns depth-camera scans of an aircraft's exterior into annotated 3D models, aiming to cut downtime and improve accuracy.",
       tags: ["Point clouds", "CloudCompare", "Blender", "OpenCV", "DOE funded"],
@@ -614,7 +615,12 @@
       title: "Quantum AI for Robot Pathfinding",
       category: "Research", status: "Completed", year: "2025",
       image: "images/srnl/paths.jpg",
-      gallery: ["images/srnl/paths.jpg", "images/srnl/circuits.jpg", "images/srnl/poster.jpg"],
+      // Photos: type a label (short title) and a caption between the quotes ("").
+      gallery: [
+        { src: "images/srnl/paths.jpg", label: "", caption: "" },
+        { src: "images/srnl/circuits.jpg", label: "", caption: "" },
+        { src: "images/srnl/poster.jpg", label: "", caption: "" }
+      ],
       summary: "TRACS research internship at Savannah River National Laboratory: using quantum computing and machine learning to help a robot find efficient paths through a grid while using less computing power and energy.",
       tags: ["SRNL", "TRACS", "Quantum computing", "Machine learning", "Python", "Path planning"],
       goal: "Find out whether quantum computing and machine learning can help a robot plan faster, more efficient paths through cluttered spaces while using less computing power and energy.",
@@ -631,7 +637,13 @@
       title: "Mini Rescue Drone",
       category: "Design", status: "Completed", year: "2022–23",
       image: "NuVu/1.jpg",
-      gallery: ["NuVu/1.jpg", "NuVu/18.jpg", "NuVu/21.jpg", "NuVu/23.jpg"],
+      // Photos: type a label (short title) and a caption between the quotes ("").
+      gallery: [
+        { src: "NuVu/1.jpg", label: "", caption: "" },
+        { src: "NuVu/18.jpg", label: "", caption: "" },
+        { src: "NuVu/21.jpg", label: "", caption: "" },
+        { src: "NuVu/23.jpg", label: "", caption: "" }
+      ],
       summary: "A low-cost search and rescue drone built from a hobby cinewhoop, with a Raspberry Pi Zero W for object and pose detection. Senior capstone at NuVu.",
       tags: ["NuVu capstone", "Raspberry Pi", "Computer vision", "FPV drone", "3D printing"],
       goal: "Build a search and rescue drone that is cheap and easy to fly, using a hobby cinewhoop instead of a $3,000 to $15,000+ commercial drone, with onboard vision that can find people in tight spaces where robot dogs and tethered drones struggle.",
@@ -648,7 +660,15 @@
       title: "FPV Drones & RC Planes",
       category: "Design", status: "Ongoing", year: "Since age 11",
       image: "images/drone-racing/1.jpg", icon: "drone",
-      gallery: ["images/drone-racing/1.jpg", "images/drone-racing/2.jpg", "images/drone-racing/3.jpg", "images/drone-racing/4.jpg", "images/drone-racing/5.jpg", "images/drone-racing/6.jpg"],
+      // Photos: type a label (short title) and a caption between the quotes ("").
+      gallery: [
+        { src: "images/drone-racing/1.jpg", label: "", caption: "" },
+        { src: "images/drone-racing/2.jpg", label: "", caption: "" },
+        { src: "images/drone-racing/3.jpg", label: "", caption: "" },
+        { src: "images/drone-racing/4.jpg", label: "", caption: "" },
+        { src: "images/drone-racing/5.jpg", label: "", caption: "" },
+        { src: "images/drone-racing/6.jpg", label: "", caption: "" }
+      ],
       summary: "I've been building FPV drones and RC planes since I was 11. I pick the parts, solder the electronics, set up and tune the flight controllers, and race the drones.",
       tags: ["FPV", "RC planes", "Drone racing", "Soldering", "Flight controllers", "Tuning"],
       goal: "Build drones and planes that fly well and keep getting better: racing quads that are light, tough and quick to respond, and RC planes balanced and trimmed to fly smoothly. Every part choice trades off speed, flight time and durability, and everything has to survive crashes.",
@@ -667,6 +687,10 @@
       title: "The SmokeBombER",
       category: "Design", status: "Completed", year: "NuVu",
       image: "presentation-192579/1.jpg",
+      // Photos: type a label (short title) and a caption between the quotes ("").
+      gallery: [
+        { src: "presentation-192579/1.jpg", label: "", caption: "" }
+      ],
       summary: "A cheap distress-signal launcher that can be quickly assembled from a tube and a few cardboard cut-outs, for people stranded after floods and disasters.",
       tags: ["NuVu", "Emergency response", "Laser cutting", "Product design"],
       goal: "Design a simple, low-cost way for people stranded after floods and other disasters to signal rescuers in the air.",
@@ -723,9 +747,11 @@
 
   const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const asPic = g => typeof g === 'string' ? { src: g, caption: '' } : g;
+  const capHtml = g => (g.label || g.caption) ? `<figcaption>${g.label ? `<strong class="pp-label">${esc(g.label)}</strong>` : ''}${esc(g.caption || '')}</figcaption>` : '';
+  const capText = g => [g.label, g.caption].filter(Boolean).join(': ');
   function fig(g, cls = '') {
-    if (g.video) return `<figure class="pp-fig pp-video rv ${cls}"><video src="${url(g.video)}" poster="${url(g.src)}" controls muted playsinline loop preload="metadata"></video>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}</figure>`;
-    return `<figure class="pp-fig rv ${cls}"><a href="${url(g.src)}" class="lb-link" data-cap="${esc(g.caption || '')}" style="--bgimg:url('${url(g.src)}')"><img src="${url(g.src)}" alt="${esc(g.caption || '')}" onerror="this.closest('figure').remove()"></a>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}</figure>`;
+    if (g.video) return `<figure class="pp-fig pp-video rv ${cls}"><video src="${url(g.video)}" poster="${url(g.src)}" controls muted playsinline loop preload="metadata"></video>${capHtml(g)}</figure>`;
+    return `<figure class="pp-fig rv ${cls}"><a href="${url(g.src)}" class="lb-link" data-cap="${esc(capText(g))}" style="--bgimg:url('${url(g.src)}')"><img src="${url(g.src)}" alt="${esc(capText(g))}" onerror="this.closest('figure').remove()"></a>${capHtml(g)}</figure>`;
   }
   let pageIO = null;
   function openProject(i, push = true) {
